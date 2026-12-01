@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registration | Software Engineering & AI Hub</title>
+</head>
+<body>
+
+    <!-- Header: logo link, main heading with top id, and navigation links -->
+    <header>
+        <a href="index.html">
+            <img src="images/avatar.jpg" alt="Minimal geometric profile emblem for Fatima Abu Azab" width="80" height="80">
+        </a>
+        <h1 id="top">Registration Form</h1>
+        <p>
+            <a href="index.html">Home</a> |
+            <a href="index.html#education">Education</a> |
+            <a href="index.html#projects">Projects</a> |
+            <a href="register.html">Register</a>
+        </p>
+        <p>Fields marked with <strong>*</strong> are required.</p>
+    </header>
+
+    <hr>
+
+    <!-- action: target page after submit; method="get": appends form values to the URL query string -->
+    <form action="thanks.html" method="get">
+
+        <!-- Group 1: Personal & Account Information -->
+        <fieldset>
+            <legend>Personal & Account Information</legend>
+
+            <p>
+                <label for="full-name">Full Name *</label><br>
+                <input
+                    type="text"
+                    id="full-name"
+                    name="fullName"
+                    placeholder="Enter your full name"
+                    minlength="3"
+                    maxlength="60"
+                    autofocus
+                    required
+                >
+            </p>
+
+            <p>
+                <label for="student-id">Student ID (9 digits) *</label><br>
+                <input
+                    type="text"
+                    id="student-id"
+                    name="studentId"
+                    placeholder="123456789"
+                    pattern="[0-9]{9}"
+                    title="Student ID must be exactly 9 digits"
+                    required
+                >
+            </p>
+
+            <p>
+                <label for="email">Email Address *</label><br>
+                <input
+                    type="email"
+                    id="email"
+                    name="email"
+                    dir="ltr"
+                    placeholder="name@example.com"
+                    required
+                >
+            </p>
+
+            <p>
+                <label for="password">Password (at least 6 characters) *</label><br>
+                <input
+                    type="password"
+                    id="password"
+                    name="password"
+                    minlength="6"
+                    maxlength="32"
+                    placeholder="Create a password"
+                    required
+                >
+            </p>
+
+            <p>
+                <label for="phone">Phone Number *</label><br>
+                <input
+                    type="tel"
+                    id="phone"
+                    name="phone"
+                    dir="ltr"
+                    placeholder="059-123-4567"
+                    pattern="[0-9]{3}-[0-9]{3}-[0-9]{4}"
+                    title="Use format 059-123-4567"
+                    required
+                >
+            </p>
+
+            <p>
+                <label for="birth-date">Date of Birth *</label><br>
+                <input
+                    type="date"
+                    id="birth-date"
+                    name="birthDate"
+                    min="1990-01-01"
+                    max="2010-12-31"
+                    required
+                >
+            </p>
+        </fieldset>
+
+        <br>
+
+        <!-- Group 2: Academic Information -->
+        <fieldset>
+            <legend>Academic Information</legend>
+
+            <p>
+                <label for="major">Track / Major *</label><br>
+                <select id="major" name="major" required>
+                    <option value="">-- Select your focus track --</option>
+                    <optgroup label="Software & Systems">
+                        <option value="software-engineering">Software Engineering</option>
+                        <option value="smart-systems">Smart Systems & Computer Engineering</option>
+                    </optgroup>
+                    <optgroup label="Intelligent Systems">
+                        <option value="artificial-intelligence">Artificial Intelligence & Machine Learning</option>
+                        <option value="data-science">Data Science</option>
+                    </optgroup>
+                </select>
+            </p>
+
+            <fieldset>
+                <legend>Academic Year *</legend>
+                <label><input type="radio" name="year" value="1" required> Year 1</label>
+                <label><input type="radio" name="year" value="2"> Year 2</label>
+                <label><input type="radio" name="year" value="3"> Year 3</label>
+                <label><input type="radio" name="year" value="4"> Year 4</label>
+            </fieldset>
+
+            <p>
+                <label for="semester">Current Semester</label><br>
+                <input type="text" id="semester" name="semester" value="Fall 2026" readonly>
+            </p>
+        </fieldset>
+
+        <br>
+
+        <!-- Group 3: Workshops & Interests -->
+        <fieldset>
+            <legend>Workshops & Interests</legend>
+
+            <p>
+                Topics of Interest:<br>
+                <label><input type="checkbox" name="topics" value="clean-architecture" checked> Clean Architecture</label><br>
+                <label><input type="checkbox" name="topics" value="machine-learning"> Machine Learning</label><br>
+                <label><input type="checkbox" name="topics" value="web-fundamentals"> Web Fundamentals</label>
+            </p>
+
+            <p>
+                <label for="fav-lang">Preferred Programming Language</label><br>
+                <input type="text" id="fav-lang" name="favLanguage" list="languages-list" placeholder="Type or choose">
+                <datalist id="languages-list">
+                    <option value="Kotlin">
+                    <option value="Python">
+                    <option value="Java">
+                    <option value="SQL">
+                    <option value="HTML">
+                </datalist>
+            </p>
+
+            <p>
+                <label for="github-url">GitHub Profile URL</label><br>
+                <input type="url" id="github-url" name="githubUrl" dir="ltr" size="26" placeholder="https://github.com/FatimaAbuAzab">
+            </p>
+
+            <p>
+                <label for="weekly-hours">Weekly Study Hours (1 to 20)</label><br>
+                <input type="range" id="weekly-hours" name="weeklyHours" min="1" max="20" step="1" value="8">
+            </p>
+
+            <p>
+                <label for="team-size">Preferred Team Size</label><br>
+                <input type="number" id="team-size" name="teamSize" min="1" max="10" step="1" value="3">
+            </p>
+
+            <p>
+                <label for="accent-color">Favorite Badge Color</label><br>
+                <input type="color" id="accent-color" name="accentColor" value="#1e3a8a">
+            </p>
+        </fieldset>
+
+        <br>
+
+        <!-- Group 4: Additional Information -->
+        <fieldset>
+            <legend>Additional Information</legend>
+
+            <p>
+                <label for="motivation">Why do you want to join? *</label><br>
+                <textarea
+                    id="motivation"
+                    name="motivation"
+                    rows="4"
+                    cols="45"
+                    placeholder="Share your goals in Software Engineering and AI..."
+                    required
+                ></textarea>
+            </p>
+
+            <p>
+                <label for="profile-photo">Profile Image</label><br>
+                <input type="file" id="profile-photo" name="profilePhoto" accept="image/*">
+            </p>
+
+            <p>
+                <label>
+                    <input type="checkbox" name="agreement" value="agreed" required>
+                    I confirm that the submitted information is accurate *
+                </label>
+            </p>
+
+            <input type="hidden" name="source" value="registration-page">
+        </fieldset>
+
+        <p>
+            <button type="submit">Submit Registration</button>
+            <button type="reset">Clear Fields</button>
+        </p>
+
+    </form>
+
+    <hr>
+
+    <!-- Footer shared across pages -->
+    <footer>
+        <p><small>Copyright © 2026 Fatima Abu Azab</small></p>
+        <p><a href="#top">Back to Top</a></p>
+    </footer>
+
+</body>
+</html>
